@@ -5,7 +5,7 @@ This gate driver performs four operating processes:
 * over-current protection 
 * active Vce clamping
 ## turn-on process :
-transistors Q1 and Q2 were closed when photo-coupler U3 is turned on by input signal, let the voltage of Q8,Q9 base to increased to 24V; 
+transistors Q1 and Q2 were closed when photo-coupler U3 is turned on by input signal, let the voltage of Q8,Q9 base to increased to 24V.
 therefore, Q8 and Q11 is ON while Q9 and Q12 are OFF, consequently, IGBT turned on immediately, and collector voltage dropped to (1.8->3.2)V for SKM200GB12E4.
 
 ## turn-off process :
