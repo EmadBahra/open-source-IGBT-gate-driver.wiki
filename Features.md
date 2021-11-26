@@ -11,3 +11,4 @@
 
 ## To add:
 1. dynamic short-circuit protection
+2. Designing its own converter
