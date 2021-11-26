@@ -1,4 +1,4 @@
-# Features
+##  Features
 1. Short pulse suppression
 2. Under voltage protection
 3. Fault soft turn off
@@ -9,5 +9,5 @@
 8. Adjustable VCE protection
 9. Mosfet gate clamp
 
-# To add:
+## To add:
 1. dynamic short-circuit protection
