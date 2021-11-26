@@ -1,5 +1,8 @@
-# Short pulse suppression
-
+# 1.Short pulse suppression
+Short pulse suppression realized by a RC filter which you can see in the picture below
+* for more information about short pulse you can read Fuji [REH984e](https://www.fujielectric.com/products/semiconductor/model/igbt/application/box/doc/pdf/REH984e/REH984e.pdf) section 3.4 
+* you can find RC circuit tutorials [HERE](https://www.electronics-tutorials.ws/filter/filter_2.html) 
+![RC filter](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/short%20pulse%20suppresion.png)
 
 # Under voltage protection
 # Fault soft turn off
