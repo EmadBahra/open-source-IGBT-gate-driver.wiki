@@ -78,5 +78,5 @@ As you van see in the circuit when VCE saturation is more than a threshold Q3 ba
 ## VCE monitoring
 ## High side-Low side shoot thought protection (not tested yet)
 ## Adjustable VCE protection
-## Mosfet gate clam
+## Mosfet gate clamp
 
