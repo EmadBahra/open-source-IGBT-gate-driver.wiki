@@ -19,7 +19,40 @@ increased rapidly, led  D15 turned off. The voltage of D16 cathode increases to 
 discharged through R23 and Q3, which causes the voltage of "on" label drop gradually, and turn the IGBT off slowly. 
 
 ## Active Vce clamping:
+IGBT modules and converter circuits have parasitic inductances that can’t be completely eliminated; their influence on 
+system behavior also can’t be ignored. Figure 1 illustrates the parasitic inductances contained in a commutation circuit. 
+The current change caused by turning off the IGBT produces an overshoot voltage at its collector terminal, as shown in 
+Figure 2. 
+The commutation speed (and therefore, the turn-off overvoltage) at an IGBT can, in principle, be affected by the turnoff gate resistance Rg(off). This technique is used particularly at lower power levels. However, the Rg(off) must then be 
+matched for overload conditions, such as turn-off of the double-rated current, short circuit, and a temporarily increased 
+link circuit voltage. In normal operation, this results in increased switching losses and turn-off delays, which reduces the 
+usability or efficiency of the modules. As a result, this simple technique is unsuitable for modern high power modules.
+![little fuse active vce](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/fig1va2.png)
+When IGBTs are driven with a pulse that is shorter than the response time 
+in the event of a short circuit, the fault is not detected and the driver turns off too quickly. The resulting overvoltage destroys the IGBT. 
+Moreover, coverage of limit cases (between overcurrent/non-overcurrent) presents a problem; for instance, a higher overvoltage may 
+well occur when the double-rated current is turned off than at a short-circuit turn-off
+**
 
+![VCE active clamp](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/active%20clamp2.png)
+
+The feedback branch consists of a clamping element, which, as a rule, is 
+made up of a series of transient voltage suppression (TVS) diodes. If the 
+collector-emitter voltage exceeds the approximate breakdown voltage of the 
+clamping element, a current flows via the feedback to the gate of the IGBT, 
+raising its potential, so that the rate of change of the collector current is 
+reduced, producing a stable condition. The voltage across the IGBT is then 
+determined by the design of the clamping element. The IGBT operates in 
+the active range of its output characteristic and converts the energy stored 
+in the stray inductance into IGBT heat. The clamping process continues 
+until the stray inductances have been demagnetized. The fundamental 
+relationships involved here on the basis of typical curves are illustrated in 
+the lower part of Figure 5. 
+A single high voltage TVS diode, or several lower voltage TVS diodes 
+connected in series with a resultant high voltage, can be used to provide 
+active clamping based on the DC power line voltage or IGBT Vce voltage.
+
+for further details read [Littlefuse Application note](https://m.littelfuse.com/~/media/electronics/application_notes/littelfuse_using_high_voltage_tvs_diodes_in_igbt_active_clamp_application_note.pdf.pdf)
 
 # Features tuning in detail
 ## 1.Short pulse suppression
