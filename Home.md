@@ -4,21 +4,21 @@ This gate driver performs four operating modes:
 * Turn-off 
 * Over-current protection 
 * Active Vce clamping
-## turn-on :
+## Turn-on :
 transistors Q1 and Q2 were closed when photo-coupler U3 is turned on by input signal, let the voltage of Q8,Q9 base to increased to 24V.
 therefore, Q8 and Q11 is ON while Q9 and Q12 are OFF, consequently, IGBT turned on immediately, and collector voltage dropped to (1.8->3.2)V for SKM200GB12E4.
 
-## turn-off :
+## Turn-off :
 Q1 and Q4 turned on when U3 is OFF, which led Q8 and Q11 turned off while Q9 and Q12 turned on. The voltage of Gate pin dropped to OV rapidly, 8V 
 lower than of the Emitter pin which is biased to 8v by D10 , and caused IGBT turned off reliably.
 
-## over-current protection :
+## Over-current protection :
 when IGBT was ON, the voltage of D16 cathode kept around 10.5V (Vd15 + Ve + Vce), and V c38 kept around 
 24V. If short-circuit or over-current occurred, IGBT would withstand high current and goes to desaturation state, then Vce 
 increased rapidly, led  D15 turned off. The voltage of D16 cathode increases to 13V until d16 breaks down, and then Q3 turned on. C38 
-discharged through R23 and Q3, which causes the voltage of on label drop gradually, and turn the IGBT off slowly. 
+discharged through R23 and Q3, which causes the voltage of > on label drop gradually, and turn the IGBT off slowly. 
 
-## active Vce clamping:
+## Active Vce clamping:
 
 
 # Features tuning in detail
