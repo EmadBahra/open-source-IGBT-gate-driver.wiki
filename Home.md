@@ -16,7 +16,7 @@ lower than of the Emitter pin which is biased to 8v by D10 , and caused IGBT tur
 when IGBT was ON, the voltage of D16 cathode kept around 10.5V (Vd15 + Ve + Vce), and V c38 kept around 
 24V. If short-circuit or over-current occurred, IGBT would withstand high current and goes to desaturation state, then Vce 
 increased rapidly, led  D15 turned off. The voltage of D16 cathode increases to 13V until d16 breaks down, and then Q3 turned on. C38 
-discharged through R23 and Q3, which causes the voltage of > on label drop gradually, and turn the IGBT off slowly. 
+discharged through R23 and Q3, which causes the voltage of "on" label drop gradually, and turn the IGBT off slowly. 
 
 ## Active Vce clamping:
 
