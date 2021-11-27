@@ -27,15 +27,17 @@ The commutation speed (and therefore, the turn-off overvoltage) at an IGBT can, 
 matched for overload conditions, such as turn-off of the double-rated current, short circuit, and a temporarily increased 
 link circuit voltage. In normal operation, this results in increased switching losses and turn-off delays, which reduces the 
 usability or efficiency of the modules. As a result, this simple technique is unsuitable for modern high power modules.
+<br /> 
 ![little fuse active vce](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/fig1va2.png)
+<br /> 
 When IGBTs are driven with a pulse that is shorter than the response time 
 in the event of a short circuit, the fault is not detected and the driver turns off too quickly. The resulting overvoltage destroys the IGBT. 
 Moreover, coverage of limit cases (between overcurrent/non-overcurrent) presents a problem; for instance, a higher overvoltage may 
 well occur when the double-rated current is turned off than at a short-circuit turn-off
 **
-
+<br /> 
 ![VCE active clamp](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/active%20clamp2.png)
-
+<br /> 
 The feedback branch consists of a clamping element, which, as a rule, is made up of a series of transient voltage suppression (TVS) diodes. If the 
 collector-emitter voltage exceeds the approximate breakdown voltage of the clamping element, a current flows via the feedback to the gate of the IGBT, 
 raising its potential, so that the rate of change of the collector current is reduced, producing a stable condition. The voltage across the IGBT is then 
@@ -44,10 +46,15 @@ in the stray inductance into IGBT heat. The clamping process continues until the
 relationships involved here on the basis of typical curves are illustrated in the lower part of Figure 5. A single high voltage TVS diode, or several lower voltage TVS diodes connected in series with a resultant high voltage, can be used to provide active clamping based on the DC power line voltage or IGBT Vce voltage.
 for further details read [Littlefuse Application note](https://m.littelfuse.com/~/media/electronics/application_notes/littelfuse_using_high_voltage_tvs_diodes_in_igbt_active_clamp_application_note.pdf.pdf)
 VGE before clamping is like the picture below
-![VGE before active clamping](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/VGE%20before%20claming.png)<br /> 
+<br /> 
+![VGE before active clamping](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/VGE%20before%20claming.png)
+<br /> 
 at voltage of five TVSs dynamic clamp starts and current goes from capacitor C57 to gate until it charges up the Vge is like picture below
-![Vge dynamic clamping](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/VGE%20dynamic%20claming.png)<br /> 
-if overshoot voltage goes higher than all TVSs voltage then static protection starts and VGE is going to be like picture below<br /> 
+<br /> 
+![Vge dynamic clamping](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/VGE%20dynamic%20claming.png)
+<br /> 
+if overshoot voltage goes higher than all TVSs voltage then static protection starts and VGE is going to be like picture below
+<br /> 
 ![VGE static clamping](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/VGE%20static%20claming.png)
 <br /> 
 
