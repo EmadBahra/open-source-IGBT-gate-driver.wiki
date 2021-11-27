@@ -36,24 +36,19 @@ well occur when the double-rated current is turned off than at a short-circuit t
 
 ![VCE active clamp](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/active%20clamp2.png)
 
-The feedback branch consists of a clamping element, which, as a rule, is 
-made up of a series of transient voltage suppression (TVS) diodes. If the 
-collector-emitter voltage exceeds the approximate breakdown voltage of the 
-clamping element, a current flows via the feedback to the gate of the IGBT, 
-raising its potential, so that the rate of change of the collector current is 
-reduced, producing a stable condition. The voltage across the IGBT is then 
-determined by the design of the clamping element. The IGBT operates in 
-the active range of its output characteristic and converts the energy stored 
-in the stray inductance into IGBT heat. The clamping process continues 
-until the stray inductances have been demagnetized. The fundamental 
-relationships involved here on the basis of typical curves are illustrated in 
-the lower part of Figure 5. 
-A single high voltage TVS diode, or several lower voltage TVS diodes 
-connected in series with a resultant high voltage, can be used to provide 
-active clamping based on the DC power line voltage or IGBT Vce voltage.
-
+The feedback branch consists of a clamping element, which, as a rule, is made up of a series of transient voltage suppression (TVS) diodes. If the 
+collector-emitter voltage exceeds the approximate breakdown voltage of the clamping element, a current flows via the feedback to the gate of the IGBT, 
+raising its potential, so that the rate of change of the collector current is reduced, producing a stable condition. The voltage across the IGBT is then 
+determined by the design of the clamping element. The IGBT operates in the active range of its output characteristic and converts the energy stored 
+in the stray inductance into IGBT heat. The clamping process continues until the stray inductances have been demagnetized. The fundamental 
+relationships involved here on the basis of typical curves are illustrated in the lower part of Figure 5. A single high voltage TVS diode, or several lower voltage TVS diodes connected in series with a resultant high voltage, can be used to provide active clamping based on the DC power line voltage or IGBT Vce voltage.
 for further details read [Littlefuse Application note](https://m.littelfuse.com/~/media/electronics/application_notes/littelfuse_using_high_voltage_tvs_diodes_in_igbt_active_clamp_application_note.pdf.pdf)
-
+VGE before clamping is like the picture below
+![VGE before active clamping](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/VGE%20before%20claming.png)
+at voltage of five TVSs dynamic clamp starts and current goes from capacitor C57 to gate until it charges up the Vge is like picture below
+![Vge dynamic clamping](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/VGE%20dynamic%20claming.png)
+if overshoot voltage goes higher than all TVSs voltage then static protection starts and VGE is going to be like picture below
+![VGE static clamping](https://github.com/hidengach/open-source-IGBT-gate-driver/blob/master/WikiPics/VGE%20static%20claming.png)
 # Features tuning in detail
 ## 1.Short pulse suppression
 Short pulse suppression realized by a RC filter which you can see in the picture below
